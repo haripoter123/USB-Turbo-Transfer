@@ -1,0 +1,10 @@
+.venv/
+build/
+dist/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+src/python/usb_turbo/_wpd_backend*.pyd
+benchmark-results/
+work/
+

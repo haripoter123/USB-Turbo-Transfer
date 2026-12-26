@@ -1,0 +1,16 @@
+# Troubleshooting
+
+- **No WPD devices:** unlock Android, connect a data-capable cable, choose USB **File transfer (MTP)**, and refresh the device list.
+- **Open/device error:** close other programs that may have the phone open, reconnect the cable, and check that Windows Explorer can browse the device.
+- **File Explorer hangs when opening the phone:** disconnect the cable, unlock the phone, reconnect, and select File transfer (MTP) again. Keep the phone screen awake while testing. Do not start a benchmark until Explorer can list the phone normally.
+- **POCO shows Problem Code 10 / WPD-MTP event 1006:** stop transfer attempts; Windows currently cannot start its MTP device stack. Disconnect the phone, unlock it, select File transfer (MTP), reconnect it directly to the PC, and keep the screen awake. Recheck Device Manager/PnP status before browsing. If Code 10 remains, restart the phone or Windows and inspect the WPD-MTP Operational, System, and Application (Windows Error Reporting) logs; do not repeatedly start transfers while the device is failed. USB Turbo does not install or alter the system driver.
+- **Folder listing times out:** browsing uses a helper process with a 45-second limit. It reports a retryable error instead of leaving the GUI browse worker blocked. Confirm the phone is unlocked and set to File transfer (MTP), then retry.
+- **Transfer cannot open the device:** the transfer helper stops after a 45-second WPD open timeout and reports that no transfer began. During a transfer, five minutes without a response stops the helper and asks you to inspect the selected phone folder and `%LOCALAPPDATA%\USB-Turbo-Transfer\recovery` for staged objects, recovery journals, or old-file copies.
+- **Cancel takes too long:** the app gives the transfer helper 15 seconds to cancel cooperatively. If the current WPD call stays blocked, the helper is stopped; inspect the selected phone folder and local recovery directory before retrying.
+- **Safe diagnostic times out:** it waits up to 45 seconds for WPD open and storage listing, then allows 120 seconds without a status update during the bounded write/read/overwrite test. If timeout happens after a temporary folder was created, the last reported folder name is shown; inspect that unique folder and the recovery directory before retrying.
+- **Access denied or missing storage:** unlock the screen and accept any Android access prompt.
+- **Rename/overwrite unsupported:** USB Turbo uses a local recovery copy and journal before replacing the remote file. The fallback is not atomic and needs enough local free space; if replacement or restoration fails, inspect the recovery journal and use its path to find the old-file copy. Validate this behavior on the target phone before relying on it for important files.
+- **Disconnect during a transfer:** completed files remain. A temporary object may remain if the device disappears mid-write; inspect the selected remote folder for `.usb-turbo-*.part` or `.usb-turbo-backup-*.bak` before retrying.
+- **Python cannot load `_wpd_backend`:** build using x64 MSVC and the Windows SDK from a Visual Studio developer prompt.
+
+Application logs are written as JSON Lines under `%LOCALAPPDATA%\USB-Turbo-Transfer\logs`.

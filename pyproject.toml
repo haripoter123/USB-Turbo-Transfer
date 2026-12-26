@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "usb-turbo-transfer"
+version = "0.1.0"
+description = "Direct Windows WPD/MTP file transfer GUI"
+requires-python = ">=3.11,<3.12"
+license = { text = "MIT" }
+dependencies = ["PySide6-Essentials==6.12.1"]
+
+[project.optional-dependencies]
+dev = ["pytest==8.3.5", "pytest-qt==4.4.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src/python"]
